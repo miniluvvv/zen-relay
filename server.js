@@ -25,6 +25,8 @@ const clients = new Map();
 
 wss.on('connection', (ws) => {
   let clientId = null;
+  ws.isAlive = true;
+  ws.on('pong', () => { ws.isAlive = true; });
 
   ws.on('message', (data, isBinary) => {
     // Binary frame = file chunk relay
@@ -136,11 +138,6 @@ setInterval(() => {
     ws.ping();
   });
 }, 30000);
-
-wss.on('connection', (ws) => {
-  ws.isAlive = true;
-  ws.on('pong', () => { ws.isAlive = true; });
-});
 
 httpServer.listen(PORT, () => {
   console.log(`젠 메신저 중계 서버 시작 - 포트 ${PORT}`);
