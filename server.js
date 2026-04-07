@@ -30,7 +30,7 @@ wss.on('connection', (ws) => {
 
   ws.on('message', (data, isBinary) => {
     // Binary frame = file chunk relay
-    if (isBinary || Buffer.isBuffer(data)) {
+    if (isBinary) {
       // Binary messages are prefixed with target ID (first 36 bytes = UUID)
       // Format: [targetId(36 bytes)][binary data]
       const targetId = data.slice(0, 36).toString('utf-8');
